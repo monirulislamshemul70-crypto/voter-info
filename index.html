@@ -1,111 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d35">
-<title>VOTER.INFO — Smart Election Management</title>
-<style>
-:root{--navy:#101d35;--navy2:#172b4d;--blue:#38bdf8;--ink:#172033;--muted:#64748b;--bg:#f4f7fb;--line:#e5eaf1;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
-a{text-decoration:none;color:inherit}.wrap{max-width:1160px;margin:auto;padding:0 24px}
-header{background:rgba(16,29,53,.97);color:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff18;backdrop-filter:blur(12px)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:850;letter-spacing:-1px}.brand span{color:var(--blue)}.navlinks{display:flex;gap:28px;align-items:center;color:#d5dfec;font-size:14px}.navlinks a:hover{color:var(--blue)}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;transition:.2s}.btn-primary{background:var(--blue);color:#08213b}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px #38bdf844}.btn-outline{border:1px solid #ffffff55;color:white;background:transparent}.btn-dark{background:var(--navy);color:white}.menu{display:none;background:none;border:0;color:white;font-size:25px}
-.hero{background:radial-gradient(ellipse at 78% 22%,#24517b 0,transparent 35%),linear-gradient(135deg,#101d35,#172b4d 65%,#183e5b);color:white;padding:92px 0 82px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #8bdcff55;border-radius:30px;padding:8px 13px;color:#bcecff;font-size:12px;letter-spacing:1.2px;font-weight:700}.dot{width:7px;height:7px;background:#38bdf8;border-radius:50%;box-shadow:0 0 0 5px #38bdf822}
-h1{font-size:clamp(40px,5vw,64px);line-height:1.13;letter-spacing:-2px;margin:22px 0 18px}.hero h1 span{color:var(--blue)}.hero p{color:#c5d3e4;line-height:1.85;font-size:17px;max-width:570px}.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.micro{font-size:12px;color:#a9bad0;margin-top:18px}
-.preview{background:#fff;color:var(--ink);border:1px solid #ffffff55;border-radius:18px;padding:18px;box-shadow:0 28px 80px #0005;transform:rotate(1deg)}.preview-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.preview-brand{font-weight:850;color:var(--navy)}.live{font-size:11px;color:#16845d;background:#e7f8f0;padding:6px 9px;border-radius:20px}.preview-title{font-size:14px;font-weight:750;margin:18px 0 12px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#f5f8fc;border:1px solid var(--line);border-radius:12px;padding:13px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:5px;color:var(--navy)}.progress{height:7px;background:#e6edf5;border-radius:10px;margin-top:9px;overflow:hidden}.progress i{display:block;width:72%;height:100%;background:var(--blue);border-radius:10px}.preview-foot{display:flex;gap:8px;align-items:center;margin-top:14px;padding:11px;background:#edf8ff;border-radius:10px;color:#285a7a;font-size:12px}
-section{padding:76px 0}.section-head{text-align:center;max-width:690px;margin:0 auto 38px}.kicker{font-size:12px;letter-spacing:1.5px;color:#1686b9;font-weight:800}.section-head h2{font-size:clamp(28px,3.2vw,40px);letter-spacing:-1px;margin:12px 0}.section-head p{color:var(--muted);line-height:1.8;margin:0}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;transition:.2s}.feature:hover{transform:translateY(-4px);box-shadow:0 16px 35px #1228470d}.ico{width:46px;height:46px;border-radius:13px;background:#e8f7ff;color:#087eae;display:grid;place-items:center;font-size:21px}.feature h3{margin:17px 0 8px;font-size:18px}.feature p{margin:0;color:var(--muted);line-height:1.75;font-size:14px}
-.workflow{background:#eaf1f8}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{background:white;border:1px solid #dce5ef;border-radius:14px;padding:20px}.num{font-size:12px;color:#1686b9;font-weight:850;letter-spacing:1px}.step h3{font-size:16px;margin:10px 0 7px}.step p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
-.cta{background:var(--navy);color:white;border-radius:22px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:24px}.cta h2{font-size:30px;margin:0 0 9px}.cta p{margin:0;color:#c2d0e0;line-height:1.7}
-footer{background:#0b1528;color:#c3cede;padding:32px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot small{color:#8292a9}
-.modal-back{display:none;position:fixed;inset:0;background:#061225aa;z-index:30;align-items:center;justify-content:center;padding:18px}.modal-back.show{display:flex}.modal{width:min(480px,100%);background:white;border-radius:18px;padding:26px;box-shadow:0 25px 70px #0005}.modal h2{margin:0 0 7px}.modal p{color:var(--muted);font-size:14px;line-height:1.7}.field{display:block;margin:15px 0}.field span{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid #d7e0ea;border-radius:9px;padding:12px;font:inherit;background:#fff}.field textarea{min-height:85px;resize:vertical}.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.notice{display:none;background:#e9f8f0;color:#126744;padding:11px;border-radius:9px;font-size:13px;margin-top:12px}.notice.show{display:block}
-@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:38px}.preview{max-width:560px}.features{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.menu{display:block}}
-@media(max-width:560px){.wrap{padding:0 18px}.nav{height:66px}.hero{padding:65px 0}.hero p{font-size:15px}.features,.steps{grid-template-columns:1fr}section{padding:58px 0}.cta{padding:28px;display:block}.cta .btn{margin-top:20px}.foot{display:block}.foot small{display:block;margin-top:10px}}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1630">
+<meta name="description" content="VOTER.INFO — নির্বাচনী প্রস্তুতি ও ডিজিটাল সেবা ব্যবস্থাপনার সমন্বিত প্ল্যাটফর্ম।">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VOTER.INFO">
+<meta property="og:description" content="আপনার ডিজিটাল নির্বাচন-সেবা কর্মপরিসর।">
+<meta property="og:image" content="voter-info-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="voter-info-logo.png">
+<title>VOTER.INFO | Complete Election Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
- <div class="wrap nav">
-  <a class="brand" href="#">VOTER<span>.INFO</span></a>
-  <nav class="navlinks"><a href="#features">ফিচার</a><a href="#workflow">কীভাবে কাজ করে</a><a href="#about">আমাদের সম্পর্কে</a></nav>
-  <button class="btn btn-primary" onclick="openModal()">ডেমো অনুরোধ</button>
-  <button class="menu" aria-label="Menu" onclick="document.querySelector('.navlinks').style.display='flex'">☰</button>
- </div>
+<section class="brand-welcome" aria-label="VOTER.INFO brand introduction">
+  <div class="welcome-glow"></div>
+  <img class="welcome-logo" src="voter-info-logo.webp" alt="VOTER.INFO logo — ballot box symbol">
+  <p class="welcome-caption">YOUR DIGITAL ELECTION WORKSPACE</p>
+  <a class="welcome-enter" href="#main-site">ওয়েবসাইটে প্রবেশ করুন <span>↓</span></a>
+</section>
+<div id="main-site">
+<header class="topbar"><a class="brand" href="#"><img class="brand-mark-img" src="voter-info-icon.png" alt=""><span>VOTER<span class="cyan">.INFO</span><small>COMPLETE ELECTION SERVICES</small></span></a>
+<nav><a href="#services">সেবাসমূহ</a><a href="#how">যেভাবে কাজ করে</a><a href="#about">আমাদের সম্পর্কে</a></nav>
+<div class="nav-actions"><button class="btn ghost" data-open="login">লগইন</button><button class="btn primary" data-open="register">অ্যাকাউন্ট খুলুন</button></div>
 </header>
 <main>
- <section class="hero">
-  <div class="wrap hero-grid">
-   <div>
-    <div class="eyebrow"><i class="dot"></i> SMART ELECTION MANAGEMENT</div>
-    <h1>আপনার ক্যাম্পেইন,<br><span>একটি প্ল্যাটফর্মে।</span></h1>
-    <p>পরিকল্পনা, টিম সমন্বয়, ডিজিটাল কনটেন্ট এবং কাজের অগ্রগতি—নির্বাচনী ব্যবস্থাপনার প্রয়োজনীয় টুলস এক জায়গায় সাজানোর একটি আধুনিক প্ল্যাটফর্ম।</p>
-    <div class="hero-actions"><button class="btn btn-primary" onclick="openModal()">ডেমো অনুরোধ করুন&nbsp; →</button><a class="btn btn-outline" href="#features">ফিচার দেখুন</a></div>
-    <div class="micro">বাংলা ও মোবাইল-ফ্রেন্ডলি অভিজ্ঞতা • প্রাথমিক ডেমো</div>
-   </div>
-   <div class="preview">
-    <div class="preview-top"><div class="preview-brand">VOTER.INFO <span style="color:#1686b9">/ Overview</span></div><span class="live">● DEMO</span></div>
-    <div class="preview-title">ক্যাম্পেইন ওভারভিউ</div>
-    <div class="stats">
-     <div class="stat"><small>টিম সদস্য</small><strong>২৪</strong></div>
-     <div class="stat"><small>সম্পন্ন কাজ</small><strong>১৮</strong></div>
-     <div class="stat"><small>কনটেন্ট ড্রাফট</small><strong>০৬</strong></div>
-     <div class="stat"><small>পরিকল্পনার অগ্রগতি</small><strong>৭২%</strong><div class="progress"><i></i></div></div>
-    </div>
-    <div class="preview-foot">✓ ডেমো ডেটা — এখানে কোনো বাস্তব ভোটারের তথ্য নেই</div>
-   </div>
-  </div>
- </section>
- <section id="features">
-  <div class="wrap">
-   <div class="section-head"><div class="kicker">PLATFORM FEATURES</div><h2>ক্যাম্পেইন পরিচালনার প্রয়োজনীয় টুলস</h2><p>একটি সুসংগঠিত ও সহজ অভিজ্ঞতার জন্য পরিকল্পিত মডিউল। প্রয়োজন অনুযায়ী পরবর্তী সংস্করণে ফিচার যোগ করা যাবে।</p></div>
-   <div class="features">
-    <article class="feature"><div class="ico">▦</div><h3>ক্যাম্পেইন ড্যাশবোর্ড</h3><p>গুরুত্বপূর্ণ কাজ, দায়িত্ব ও অগ্রগতি এক নজরে দেখুন।</p></article>
-    <article class="feature"><div class="ico">♧</div><h3>টিম ম্যানেজমেন্ট</h3><p>অনুমোদিত সদস্যদের ভূমিকা, দায়িত্ব ও কাজের অবস্থা সাজান।</p></article>
-    <article class="feature"><div class="ico">✎</div><h3>ডিজিটাল কনটেন্ট স্টুডিও</h3><p>পোস্ট, ছবি, ভিডিও ও প্রচারসামগ্রীর কাজ এক জায়গায় রাখুন।</p></article>
-    <article class="feature"><div class="ico">▤</div><h3>ডকুমেন্ট ও হিসাব</h3><p>প্রয়োজনীয় নথি, খরচের রেকর্ড ও রিপোর্ট গুছিয়ে রাখুন।</p></article>
-    <article class="feature"><div class="ico">◷</div><h3>কাজের সময়সূচি</h3><p>সভা, দায়িত্ব ও কার্যক্রমের সময়সূচি তৈরি ও অনুসরণ করুন।</p></article>
-    <article class="feature"><div class="ico">⌁</div><h3>রিপোর্ট ও বিশ্লেষণ</h3><p>দলীয় কার্যক্রমের অগ্রগতি এবং প্রশাসনিক রিপোর্ট দেখুন।</p></article>
-   </div>
-  </div>
- </section>
- <section class="workflow" id="workflow">
-  <div class="wrap">
-   <div class="section-head"><div class="kicker">HOW IT WORKS</div><h2>সহজ চারটি ধাপ</h2><p>প্ল্যাটফর্মটি এমনভাবে পরিকল্পিত, যাতে ব্যবহারকারীরা দ্রুত কাজ শুরু করতে পারেন।</p></div>
-   <div class="steps">
-    <div class="step"><div class="num">STEP 01</div><h3>অ্যাকাউন্ট তৈরি</h3><p>প্রতিষ্ঠান বা ব্যবহারকারীর প্রোফাইল সেটআপ করুন।</p></div>
-    <div class="step"><div class="num">STEP 02</div><h3>ক্যাম্পেইন সেটআপ</h3><p>প্রকল্প, সময়সীমা ও প্রয়োজনীয় কাজ সাজান।</p></div>
-    <div class="step"><div class="num">STEP 03</div><h3>টিম যুক্ত করুন</h3><p>অনুমোদিত সদস্যদের নির্দিষ্ট দায়িত্ব দিন।</p></div>
-    <div class="step"><div class="num">STEP 04</div><h3>অগ্রগতি দেখুন</h3><p>ড্যাশবোর্ডে কাজের অবস্থা ও রিপোর্ট পর্যালোচনা করুন।</p></div>
-   </div>
-  </div>
- </section>
- <section id="about">
-  <div class="wrap">
-   <div class="cta"><div><h2>আপনার কাজ গুছিয়ে শুরু করুন।</h2><p>VOTER.INFO-এর প্রাথমিক ডেমো সম্পর্কে জানতে যোগাযোগের অনুরোধ পাঠান।</p></div><button class="btn btn-primary" onclick="openModal()">ডেমো অনুরোধ করুন&nbsp; →</button></div>
-  </div>
- </section>
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><span></span> ONE PLATFORM · ORGANIZED SERVICES</div>
+<h1>নির্বাচনের প্রতিটি প্রস্তুতি,<br><em>একটি ডিজিটাল ঠিকানায়।</em></h1>
+<p class="lead">নির্বাচনী প্রস্তুতি ও প্রচারণার বিভিন্ন কাজকে আরও গোছানো, সহজে পরিচালনাযোগ্য এবং সমন্বিত করতে VOTER.INFO। প্রার্থীর ডিজিটাল পরিচিতি, প্রচারসামগ্রী, কনটেন্ট, টিমের কাজ, নথিপত্র ও প্রশাসনিক হিসাব—সবকিছুর জন্য একটি কেন্দ্রীয় কর্মপরিসর।</p>
+<div class="hero-actions"><button class="btn primary large" data-open="register">শুরু করুন <span>↗</span></button><a class="btn outline large" href="#services">সেবাগুলো দেখুন</a></div>
+<div class="trustline"><span>✓ ভূমিকা-ভিত্তিক অ্যাক্সেস</span><span>✓ দায়িত্বভিত্তিক কাজ</span><span>✓ তথ্যের গোপনীয়তা</span></div>
+</div><div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="glass-card main-card"><div class="card-top"><span class="live-dot"></span> WORKSPACE OVERVIEW <span class="dots">•••</span></div><div class="mock-title">আপনার কাজ, এক জায়গায়</div><div class="mock-grid"><div><b>01</b><span>ডিজিটাল কনটেন্ট</span></div><div><b>02</b><span>টিম টাস্ক</span></div><div><b>03</b><span>নথি ও হিসাব</span></div><div><b>04</b><span>প্রজেক্ট আপডেট</span></div></div><div class="progress-label"><span>কাজের অগ্রগতি</span><span>পরিকল্পনা অনুযায়ী</span></div><div class="progress"><i></i></div><div class="mock-foot">VOTER.INFO <span>SMART WORKSPACE</span></div></div><div class="floating-tag">✦ &nbsp; DIGITAL-FIRST</div></div>
+</section>
+<section class="intro" id="about"><div class="section-kicker">A COMPLETE SERVICE ECOSYSTEM</div><h2>শুধু প্রচারণা নয়—<br><span>পরিকল্পনা থেকে ব্যবস্থাপনা পর্যন্ত।</span></h2><p>একজন প্রার্থীর নির্বাচনী প্রস্তুতিতে একাধিক কাজ, মানুষ ও সেবার সমন্বয় প্রয়োজন হয়। আলাদা আলাদা জায়গায় তথ্য ও কাজ ছড়িয়ে না রেখে VOTER.INFO-তে সেগুলোকে একটি সুসংগঠিত কর্মপ্রবাহে আনার লক্ষ্য নেওয়া হয়েছে। আমাদের প্ল্যাটফর্মে সেবা অনুরোধ, কাজের অবস্থা, অনুমোদিত ফাইল, দায়িত্ব বণ্টন এবং প্রশাসনিক রেকর্ড একই জায়গা থেকে পরিচালনা করা যাবে।</p></section>
+<section class="services section" id="services"><div class="section-head"><div><div class="section-kicker">WHAT WE BRING TOGETHER</div><h2>একটি প্ল্যাটফর্মে প্রয়োজনীয় সেবাসমূহ</h2></div><p>আপনার প্রয়োজন অনুযায়ী সেবা বেছে নিন, কাজের অনুরোধ দিন এবং অগ্রগতি অনুসরণ করুন।</p></div>
+<div class="service-grid">
+<article><div class="service-icon">▤</div><h3>ভোটার স্লিপের সাধারণ ব্যবস্থাপনা</h3><p>আইনসম্মত ও অনুমোদিত উৎসের তথ্য ব্যবহার করে স্লিপের নকশা, প্রিন্ট-প্রস্তুতি ও বিতরণ-সংক্রান্ত প্রশাসনিক কাজের ব্যবস্থাপনা।</p></article>
+<article><div class="service-icon">◎</div><h3>প্রার্থীর পরিচিতি ওয়েবপেজ</h3><p>প্রার্থীর প্রকাশ্য পরিচিতি, যোগাযোগ, ঘোষিত কর্মপরিকল্পনা ও অনুমোদিত তথ্য উপস্থাপনের আলাদা ওয়েবপেজ।</p></article>
+<article><div class="service-icon">▧</div><h3>ডিজিটাল পোস্টার ও গ্রাফিক্স</h3><p>সামাজিক যোগাযোগমাধ্যম ও অনলাইন প্রকাশের উপযোগী পোস্টার, ব্যানার, প্রচার-ডিজাইন ও ভিজ্যুয়াল কনটেন্ট।</p></article>
+<article><div class="service-icon">♫</div><h3>অডিও, গান ও ভিডিও প্রোডাকশন</h3><p>অনুমোদিত পরিচিতি ও বার্তার ভিত্তিতে অডিও, ভিডিও, প্রচারচিত্র ও অন্যান্য সৃজনশীল কনটেন্ট তৈরির অনুরোধ।</p></article>
+<article><div class="service-icon">↗</div><h3>অনলাইন কনটেন্ট ব্যবস্থাপনা</h3><p>পোস্টের খসড়া, প্রকাশ-পরিকল্পনা, কনটেন্ট অনুমোদন এবং ডিজিটাল প্রচারসামগ্রীর কাজ সমন্বয়।</p></article>
+<article><div class="service-icon">▣</div><h3>নথি ও ব্যয়ের রেকর্ড</h3><p>প্রয়োজনীয় নথির চেকলিস্ট, প্রশাসনিক ডকুমেন্ট এবং ব্যয়ের রসিদ/রেকর্ড গুছিয়ে রাখার সুবিধা।</p></article>
+<article><div class="service-icon">♧</div><h3>কর্মী ও কাজের ব্যবস্থাপনা</h3><p>কাজ বরাদ্দ, দায়িত্বের বিবরণ, অগ্রগতি আপডেট এবং টিমের অভ্যন্তরীণ সমন্বয়।</p></article>
+<article><div class="service-icon">◷</div><h3>প্রকল্প ও সময়সূচি</h3><p>কাজের সময়সীমা, অগ্রাধিকার, অনুমোদনের ধাপ এবং সম্পন্ন কাজের ইতিহাস।</p></article>
+<article><div class="service-icon">▤</div><h3>প্রশাসনিক সহায়তা</h3><p>সেবা অনুরোধ, যোগাযোগ, প্রয়োজনীয় নির্দেশনা এবং কাজের সারসংক্ষেপ এক জায়গায় রাখা।</p></article>
+</div><p class="legal-note">সকল সেবা প্রযোজ্য আইন, নির্বাচনবিধি, কপিরাইট, বিজ্ঞাপননীতি ও ব্যক্তিগত তথ্য সুরক্ষার শর্ত মেনে পরিচালিত হবে। এই প্ল্যাটফর্ম গোপন ভোট, রাজনৈতিক পছন্দ, ভোটার-প্রোফাইল বা ব্যক্তির রাজনৈতিক মতামত অনুমান/স্কোর করার জন্য নয়।</p>
+</section>
+<section class="roles section"><div class="section-head"><div><div class="section-kicker">SECURE WORKSPACES</div><h2>তিনটি দায়িত্ব, তিনটি আলাদা পোর্টাল</h2></div><p>প্রতিটি অ্যাকাউন্ট তার নির্ধারিত ভূমিকা অনুযায়ী কেবল অনুমোদিত অংশ ব্যবহার করতে পারবে।</p></div>
+<div class="role-grid"><article><div class="role-no">01 / CONTROL</div><div class="service-icon">⬡</div><h3>Admin Portal</h3><p>ব্যবহারকারী অনুমোদন, সেবা পরিচালনা, কর্মী নিয়োগ, কাজ বণ্টন এবং প্ল্যাটফর্মের প্রশাসনিক নিয়ন্ত্রণ।</p><button class="text-btn" data-open="login" data-role="admin">অ্যাডমিন লগইন ↗</button></article>
+<article><div class="role-no">02 / CLIENT</div><div class="service-icon">◉</div><h3>Candidate Portal</h3><p>নিজস্ব প্রোফাইল, সেবা অনুরোধ, কনটেন্ট অনুমোদন, কাজের অগ্রগতি ও প্রশাসনিক রেকর্ড দেখা।</p><button class="text-btn" data-open="login" data-role="candidate">প্রার্থী লগইন ↗</button></article>
+<article><div class="role-no">03 / TEAM</div><div class="service-icon">♧</div><h3>Employee Portal</h3><p>বরাদ্দকৃত কাজ, সময়সীমা, অনুমোদিত ফাইল এবং কাজের অগ্রগতি আপডেট করা।</p><button class="text-btn" data-open="login" data-role="employee">কর্মী লগইন ↗</button></article></div></section>
+<section class="how section" id="how"><div class="section-kicker">SIMPLE WORKFLOW</div><h2>শুরু থেকে পরিচালনা—সহজ চার ধাপে</h2><div class="steps"><div><b>01</b><h3>অ্যাকাউন্ট তৈরি</h3><p>প্রার্থী বা কর্মী হিসেবে নিবন্ধনের অনুরোধ পাঠান।</p></div><div><b>02</b><h3>অনুমোদন</h3><p>অ্যাডমিন পরিচয় ও ভূমিকা যাচাই করে অ্যাকাউন্ট সক্রিয় করবেন।</p></div><div><b>03</b><h3>সেবা ও কাজ</h3><p>প্রয়োজনীয় সেবা অনুরোধ করুন, দায়িত্ব ও ফাইল পরিচালনা করুন।</p></div><div><b>04</b><h3>অগ্রগতি দেখুন</h3><p>কাজের অবস্থা, আপডেট ও রেকর্ড একই জায়গায় অনুসরণ করুন।</p></div></div></section>
+<section class="cta"><div><div class="section-kicker">GET STARTED WITH VOTER.INFO</div><h2>আপনার কাজকে আরও সুসংগঠিত করুন।</h2><p>একটি অ্যাকাউন্টের মাধ্যমে VOTER.INFO কর্মপরিসরে প্রবেশের অনুরোধ জানান।</p></div><button class="btn light large" data-open="register">অ্যাকাউন্টের অনুরোধ করুন ↗</button></section>
 </main>
-<footer><div class="wrap foot"><div><a class="brand" href="#" style="color:white">VOTER<span>.INFO</span></a><div style="font-size:12px;margin-top:7px">SMART ELECTION MANAGEMENT</div></div><small>© 2026 VOTER.INFO. Demo concept — not an operational election system.</small></div></footer>
-<div class="modal-back" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal"><h2 id="modalTitle">ডেমো অনুরোধ</h2><p>আপনার যোগাযোগের তথ্য দিন। এই প্রোটোটাইপে ফর্মটি শুধু ডেমো হিসেবে কাজ করে; তথ্য কোথাও পাঠানো হয় না।</p>
-  <form id="demoForm" onsubmit="submitDemo(event)">
-   <label class="field"><span>আপনার নাম</span><input required placeholder="নাম লিখুন"></label>
-   <label class="field"><span>মোবাইল নম্বর বা ইমেইল</span><input required placeholder="যোগাযোগের তথ্য"></label>
-   <label class="field"><span>আপনি কী জানতে চান?</span><select><option>সম্পূর্ণ প্ল্যাটফর্ম</option><option>ওয়েবসাইট ও ড্যাশবোর্ড</option><option>শুধু ডেমো</option></select></label>
-   <div class="notice" id="notice">ডেমো ফর্ম পরীক্ষা সফল হয়েছে। লাইভ করতে হলে নিরাপদ সার্ভার ও ডেটাবেজ সংযুক্ত করতে হবে।</div>
-   <div class="modal-actions"><button type="button" class="btn btn-dark" onclick="closeModal()">বন্ধ করুন</button><button class="btn btn-primary" type="submit">জমা দিন</button></div>
-  </form>
- </div>
+<footer><a class="brand" href="#"><img class="brand-mark-img" src="voter-info-icon.png" alt=""><span>VOTER<span class="cyan">.INFO</span><small>COMPLETE ELECTION SERVICES</small></span></a><span>© 2026 VOTER.INFO · All rights reserved.</span><span>Privacy-first · Role-based access</span></footer>
 </div>
-<script>
-function openModal(){document.getElementById('modal').classList.add('show');document.getElementById('notice').classList.remove('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show')}
-function submitDemo(e){e.preventDefault();document.getElementById('notice').classList.add('show')}
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-</script>
-</body>
-</html>
+<div class="modal-backdrop" id="authModal" aria-hidden="true"><div class="modal"><button class="close" id="closeModal">×</button><div class="section-kicker" id="modalKicker">WELCOME TO VOTER.INFO</div><h2 id="modalTitle">অ্যাকাউন্টে প্রবেশ</h2><p id="modalDesc">আপনার নিবন্ধিত ইমেইল ও পাসওয়ার্ড ব্যবহার করুন।</p>
+<form id="authForm"><label id="nameWrap" class="hidden">পূর্ণ নাম<input id="fullName" autocomplete="name" placeholder="আপনার নাম"></label><label>ইমেইল<input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></label><label>পাসওয়ার্ড<input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="কমপক্ষে ৮ অক্ষর"></label><label id="roleWrap" class="hidden">অ্যাকাউন্টের ধরন<select id="role"><option value="candidate">প্রার্থী</option><option value="employee">কর্মী</option></select></label><button class="btn primary full" id="submitAuth" type="submit">লগইন</button><p class="form-message" id="formMessage" role="status"></p></form><div class="modal-switch" id="switchAuth">নতুন ব্যবহারকারী? <button type="button" id="switchBtn">অ্যাকাউন্টের অনুরোধ করুন</button></div><small class="fineprint">নিবন্ধন অনুরোধ অ্যাডমিন অনুমোদনের অপেক্ষায় থাকবে। পাসওয়ার্ড কাউকে জানাবেন না।</small></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body></html>
