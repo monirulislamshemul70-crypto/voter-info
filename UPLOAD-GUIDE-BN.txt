@@ -1,0 +1,37 @@
+VOTER.INFO — GitHub-এ আপলোড নির্দেশিকা
+
+গুরুত্বপূর্ণ:
+১) ZIP ফাইলটি GitHub-এ সরাসরি আপলোড করবেন না।
+২) ZIP Extract/Unzip করে ভেতরের সব ফাইল GitHub repository-র মূল (root) জায়গায় আপলোড করবেন।
+৩) index.html, style.css, app.js এবং সব logo/image ফাইল একই জায়গায় থাকতে হবে।
+৪) ফাইলগুলো কোনো অতিরিক্ত সাব-ফোল্ডারের ভেতরে রাখবেন না।
+
+যে ফাইলগুলো একসাথে আপলোড করবেন:
+- index.html
+- style.css
+- app.js
+- voter-info-logo.webp
+- voter-info-logo.png
+- voter-info-icon.png
+- favicon.png
+- supabase-schema.sql
+- SETUP-BN.md
+- README.md
+
+শুধু index.html আপলোড করলে লোগো, ডিজাইন ও JavaScript ঠিকমতো কাজ করবে না।
+
+GitHub মোবাইল Chrome পদ্ধতি:
+১) Chrome-এ GitHub খুলুন এবং আপনার VOTER.INFO repository-তে যান।
+২) repository-র Code পেজে যান।
+৩) Add file চাপুন, তারপর Upload files নির্বাচন করুন।
+৪) Extract করা ফাইলগুলো একসাথে নির্বাচন করে আপলোড করুন।
+৫) নিচে Commit changes চাপুন।
+৬) GitHub Pages চালু থাকলে কিছুক্ষণ পর সাইট রিফ্রেশ করুন।
+
+যদি মোবাইল থেকে একসাথে অনেক ফাইল নির্বাচন করা না যায়:
+- ZIP ফাইলটি ফোনে Download করুন।
+- ফোনের Files/File Manager দিয়ে ZIP Extract করুন।
+- Extract করা ফোল্ডার খুলে সব ফাইল নির্বাচন করে GitHub Upload files-এ দিন।
+
+নোট:
+এই প্যাকেজে ওয়েবসাইটের front-end এবং Supabase সংযোগের ভিত্তি আছে। Supabase URL ও anon key বসানো এবং ডাটাবেস/RLS সেটআপ না করা পর্যন্ত লগইন ও ডেটাবেস-নির্ভর অংশ সম্পূর্ণ কার্যকর হবে না।
